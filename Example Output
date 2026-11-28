@@ -1,0 +1,22 @@
+Yes, **there are critical issues that need immediate attention:**
+
+1. **TEMPSPACE1 - CRITICAL (100% full across all partitions)**
+   - Partition 0: 100% used
+   - Partition 1: 100% used
+   - Partition 2: 100% used
+   - Partition 3: 100% used
+   
+   This temporary tablespace is completely full and can cause transaction failures and performance issues. You should immediately:
+   - Extend the temporary tablespace
+   - Investigate what queries are consuming excessive temporary space
+   - Consider reducing the workload until space is freed
+
+2. **SYSCATSPACE - HIGH RISK (90.76% used)**
+   - The system catalog tablespace is nearly full. While not as critical as TEMPSPACE1, this should be extended soon to avoid system issues.
+
+**Recommended Actions:**
+1. **Immediate**: Extend TEMPSPACE1 or drop/recreate it to clear space
+2. **Urgent**: Extend SYSCATSPACE 
+3. **Investigation**: Check for long-running queries or processes that might be consuming excessive temporary space
+
+Would you like help with the commands to extend these tablespaces?
