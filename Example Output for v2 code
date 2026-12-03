@@ -1,0 +1,11 @@
+iter 1 | stop_reason=tool_use
+iter 2 | stop_reason=end_turn
+Based on the tablespace usage report, **SYSCATSPACE is nearly full at 90.99% capacity**. While it's not completely full yet, it's at a critical level and should be monitored closely. You may want to consider expanding this tablespace soon to prevent it from reaching 100% utilization.
+
+Here's a summary of all tablespaces:
+- **SYSCATSPACE** (DMS, Partition 0): 90.99% - **⚠️ CRITICAL**
+- **SYSTOOLSPACE** (DMS, Partition 0): 2.73%
+- **TEMPSPACE1** (SMS, Partitions 0-3): Not applicable (SMS tablespaces grow on demand)
+- **USERSPACE1** (DMS, Partitions 0-3): 2.34%
+
+All other tablespaces have plenty of free space available.
